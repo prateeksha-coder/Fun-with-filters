@@ -14,7 +14,8 @@ def apply_color_filter(image, filter_type):
 
         # Remove blue and green channels for red tint
 
-        filtered_image[:, :, 1] = 0  # Green channel to 0
+        filtered_image[:, :, 1] = 0 
+         # Green channel to 0
 
         filtered_image[:, :, 0] = 0  # Blue channel to 0
 
@@ -83,8 +84,9 @@ else:
         filtered_image = apply_color_filter(image, filter_type)
 
         # Display the filtered image
+        resized_image=cv2.resize(filtered_image, (600,500), interpolation=cv2.INTER_AREA)
 
-        cv2.imshow("Filtered Image", filtered_image)
+        cv2.imshow("Filtered Image", resized_image)
 
         # Wait for key press
 
